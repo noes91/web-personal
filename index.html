@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noelia Chávez Angeles — Socióloga y analista política</title>
+<meta name="description" content="Noelia Chávez Angeles. Socióloga y analista política. Investigación en educación superior, juventudes, deporte, movilizaciones sociales y partidos. Ex Secretaria Nacional de la Juventud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-900:#0B2E32;
+    --teal-800:#0F3B40;
+    --teal-700:#14515A;
+    --teal-500:#2E7C7B;
+    --paper:#F4EFE4;
+    --paper-2:#FBF8F1;
+    --ink:#15302E;
+    --muted:#5C6E69;
+    --coral:#DE5E47;
+    --amber:#E2A23A;
+    --line:rgba(21,48,46,.14);
+    --line-dark:rgba(244,239,228,.16);
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;
+    font-size:18px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--coral);color:#fff;}
+
+  .eyebrow{
+    font-family:"Archivo",sans-serif;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+  }
+  .mono{font-family:"Space Mono",monospace;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,46,50,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:0 24px;
+    height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .nav-name{
+    font-family:"Archivo",sans-serif;font-weight:700;color:var(--paper);
+    font-size:.95rem;letter-spacing:.02em;text-decoration:none;white-space:nowrap;
+  }
+  .nav-name b{color:var(--amber);font-weight:700;}
+  .nav-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+  .nav-links a{
+    font-family:"Archivo",sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.04em;
+    color:rgba(244,239,228,.78);text-decoration:none;padding:6px 10px;border-radius:6px;
+    transition:color .2s,background .2s;
+  }
+  .nav-links a:hover,.nav-links a:focus-visible{color:#fff;background:rgba(244,239,228,.10);outline:none;}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--teal-900);color:var(--paper);
+    position:relative;overflow:hidden;
+  }
+  .hero-inner{
+    max-width:var(--maxw);margin:0 auto;padding:72px 24px 80px;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;
+  }
+  .hero .eyebrow{color:var(--amber);margin-bottom:22px;}
+  .hero h1{
+    font-family:"Archivo",sans-serif;font-weight:800;
+    font-size:clamp(2.6rem,6vw,4.6rem);line-height:.98;letter-spacing:-.02em;
+    margin:0 0 20px;color:#fff;
+  }
+  .hero h1 span{display:block;color:var(--paper);}
+  .hero-role{
+    font-size:1.22rem;line-height:1.5;max-width:34ch;color:rgba(244,239,228,.92);margin:0 0 28px;
+  }
+  .hero-role em{font-style:italic;color:var(--amber);}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;}
+  .chip{
+    font-family:"Space Mono",monospace;font-size:.74rem;letter-spacing:.02em;
+    border:1px solid var(--line-dark);border-radius:999px;padding:6px 13px;color:rgba(244,239,228,.86);
+  }
+  .chip b{color:var(--amber);font-weight:700;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+  .btn{
+    font-family:"Archivo",sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.03em;
+    text-decoration:none;border-radius:8px;padding:12px 20px;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s,background .2s,color .2s,border-color .2s;
+  }
+  .btn-primary{background:var(--coral);color:#fff;border:1px solid var(--coral);}
+  .btn-primary:hover{transform:translateY(-2px);background:#e96f59;}
+  .btn-ghost{background:transparent;color:var(--paper);border:1px solid var(--line-dark);}
+  .btn-ghost:hover{border-color:var(--paper);background:rgba(244,239,228,.06);}
+
+  /* concept graph signature */
+  .graph-wrap{position:relative;min-height:340px;}
+  .graph{width:100%;height:auto;display:block;overflow:visible;}
+  .g-line{stroke:var(--teal-700);stroke-width:1.4;opacity:.55;
+    stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+    animation:draw 1.6s ease forwards;animation-delay:.3s;}
+  .g-node circle{fill:var(--teal-800);stroke:var(--teal-500);stroke-width:1.5;}
+  .g-node.accent circle{fill:var(--coral);stroke:var(--coral);}
+  .g-node.amber circle{fill:none;stroke:var(--amber);stroke-width:2;}
+  .g-node text{
+    font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;fill:var(--paper);
+    letter-spacing:.02em;
+  }
+  .g-float{animation:float 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+  /* ---------- SECTIONS ---------- */
+  main{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  section{padding:64px 0;border-top:1px solid var(--line);}
+  section:first-child{border-top:none;}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px;flex-wrap:wrap;}
+  .sec-num{font-family:"Space Mono",monospace;font-size:.85rem;color:var(--coral);}
+  .sec-head h2{
+    font-family:"Archivo",sans-serif;font-weight:700;font-size:clamp(1.7rem,3.4vw,2.4rem);
+    letter-spacing:-.01em;margin:0;color:var(--teal-900);
+  }
+  .sec-sub{color:var(--muted);font-size:1.05rem;max-width:60ch;margin:-22px 0 36px;}
+
+  .lead{font-size:1.35rem;line-height:1.55;max-width:46ch;color:var(--ink);}
+  .lead--full{max-width:62ch;font-size:1.18rem;}
+
+  /* timeline / entries */
+  .entry{
+    display:grid;grid-template-columns:128px 1fr;gap:24px;
+    padding:22px 0;border-top:1px solid var(--line);
+  }
+  .entry:first-of-type{border-top:none;}
+  .entry .yr{font-family:"Space Mono",monospace;font-size:.8rem;color:var(--muted);padding-top:4px;}
+  .entry .ttl{font-family:"Archivo",sans-serif;font-weight:600;font-size:1.08rem;color:var(--teal-900);margin:0 0 3px;}
+  .entry .org{color:var(--coral);font-family:"Archivo",sans-serif;font-weight:500;font-size:.92rem;margin:0 0 8px;}
+  .entry .desc{color:var(--muted);font-size:1rem;margin:0;}
+  .entry .desc em{color:var(--ink);font-style:italic;}
+  .entry ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:.98rem;}
+  .entry ul li{margin:2px 0;}
+  .flag{
+    display:inline-block;font-family:"Archivo",sans-serif;font-weight:600;font-size:.62rem;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--teal-900);
+    background:var(--amber);border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:middle;
+  }
+
+  /* publication groups */
+  .pubgrid{display:grid;grid-template-columns:1fr;gap:0;}
+  .pubcount{
+    font-family:"Space Mono",monospace;font-size:.78rem;color:var(--coral);
+    border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+  }
+  .pub{padding:16px 0;border-top:1px solid var(--line);font-size:1rem;line-height:1.55;}
+  .pub:first-child{border-top:none;}
+  .pub .py{font-family:"Space Mono",monospace;font-size:.8rem;color:var(--muted);margin-right:6px;}
+  .pub cite{font-style:italic;color:var(--teal-900);}
+  .pub .venue{color:var(--muted);}
+  .pub a{color:var(--coral);text-decoration:none;border-bottom:1px solid transparent;}
+  .pub a:hover{border-bottom-color:var(--coral);}
+  .pub .outlet{font-family:"Archivo",sans-serif;font-weight:600;color:var(--coral);}
+  .media-tags{display:flex;flex-wrap:wrap;gap:14px;}
+  .media-tag{border:1px solid var(--line);border-radius:12px;padding:14px 20px;background:var(--paper-2);}
+  .media-tag .mo{font-family:"Archivo",sans-serif;font-weight:600;color:var(--teal-900);font-size:1.05rem;}
+  .media-tag .md{display:block;font-family:"Space Mono",monospace;font-size:.7rem;color:var(--muted);margin-top:3px;letter-spacing:.02em;}
+  .subhead{
+    font-family:"Archivo",sans-serif;font-weight:700;font-size:1.05rem;color:var(--teal-700);
+    letter-spacing:.02em;display:flex;align-items:center;gap:12px;margin:40px 0 8px;
+  }
+  .subhead:first-of-type{margin-top:0;}
+
+  details{border-top:1px solid var(--line);}
+  details > summary{
+    list-style:none;cursor:pointer;padding:16px 0;
+    font-family:"Archivo",sans-serif;font-weight:600;color:var(--teal-700);font-size:.95rem;
+    display:flex;align-items:center;gap:10px;
+  }
+  details > summary::-webkit-details-marker{display:none;}
+  details > summary::before{content:"+";color:var(--coral);font-size:1.1rem;width:14px;}
+  details[open] > summary::before{content:"–";}
+
+  /* cards grid (becas, idiomas, filiaciones) */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+  .card{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:20px;
+  }
+  .card .yr{font-family:"Space Mono",monospace;font-size:.78rem;color:var(--coral);}
+  .card .ct{font-family:"Archivo",sans-serif;font-weight:600;color:var(--teal-900);margin:6px 0 4px;font-size:1rem;line-height:1.3;}
+  .card .cs{color:var(--muted);font-size:.92rem;}
+
+  .lang{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);}
+  .lang:first-child{border-top:none;}
+  .lang .ln{font-family:"Archivo",sans-serif;font-weight:600;color:var(--teal-900);}
+  .lang .lv{color:var(--muted);font-size:.95rem;font-family:"Space Mono",monospace;}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+
+  /* contact */
+  #contacto{background:var(--teal-900);color:var(--paper);margin-top:64px;border-top:none;}
+  .contact-inner{max-width:var(--maxw);margin:0 auto;padding:72px 24px;}
+  #contacto h2{color:#fff;}
+  #contacto .sec-num{color:var(--amber);}
+  .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;margin-top:24px;}
+  .contact-lead{font-size:1.25rem;line-height:1.5;max-width:36ch;color:rgba(244,239,228,.92);}
+  .mail{
+    font-family:"Archivo",sans-serif;font-weight:600;font-size:1.15rem;color:var(--amber);
+    text-decoration:none;border-bottom:1px solid transparent;word-break:break-all;
+  }
+  .mail:hover{border-bottom-color:var(--amber);}
+  .socials{display:flex;flex-direction:column;gap:12px;}
+  .social{display:inline-flex;align-items:center;gap:12px;width:fit-content;
+    text-decoration:none;color:rgba(244,239,228,.9);
+    font-family:"Archivo",sans-serif;font-weight:500;font-size:.98rem;transition:color .2s;}
+  .social:hover,.social:focus-visible{color:var(--amber);outline:none;}
+  .social svg{width:20px;height:20px;flex:none;fill:currentColor;}
+  .social .handle{border-bottom:1px solid transparent;}
+  .social:hover .handle{border-bottom-color:var(--amber);}
+  .refs{border-top:1px solid var(--line-dark);padding-top:18px;}
+  .ref{padding:12px 0;border-top:1px solid var(--line-dark);}
+  .ref:first-child{border-top:none;}
+  .ref .rn{font-family:"Archivo",sans-serif;font-weight:600;color:var(--paper);}
+  .ref .rt{color:rgba(244,239,228,.66);font-size:.9rem;}
+  footer{background:var(--teal-900);color:rgba(244,239,228,.55);font-family:"Archivo",sans-serif;font-size:.78rem;}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:24px;border-top:1px solid var(--line-dark);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:860px){
+    .hero-inner{grid-template-columns:1fr;gap:36px;padding:56px 24px 64px;}
+    .graph-wrap{order:-1;min-height:0;max-width:420px;}
+    .two-col{grid-template-columns:1fr;gap:32px;}
+    .contact-grid{grid-template-columns:1fr;gap:32px;}
+    .nav-links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;
+      background:var(--teal-900);padding:8px 16px 16px;border-bottom:1px solid var(--line-dark);}
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:10px;}
+    .nav-toggle{display:inline-flex;background:none;border:1px solid var(--line-dark);color:var(--paper);
+      border-radius:6px;padding:6px 12px;font-family:"Archivo",sans-serif;font-size:.8rem;cursor:pointer;}
+  }
+  @media(max-width:560px){
+    .entry{grid-template-columns:1fr;gap:6px;}
+    .entry .yr{padding-top:0;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto;}
+    .g-line{stroke-dashoffset:0;}
+  }
+  @media print{
+    nav,.hero-cta,.nav-toggle{display:none;}
+    body{background:#fff;color:#000;font-size:11pt;}
+    .hero{background:#fff;color:#000;}
+    .hero h1,.hero-role,.chip{color:#000;}
+    details>summary{display:none;}
+    details>div{display:block!important;}
+    section{padding:18px 0;}
+    #contacto,footer{background:#fff;color:#000;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="nav-name">Noelia <b>Chávez Angeles</b></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="navlinks">Menú</button>
+    <div class="nav-links" id="navlinks">
+      <a href="#perfil">Perfil</a>
+      <a href="#formacion">Formación</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#docencia">Docencia</a>
+      <a href="#publicaciones">Publicaciones</a>
+      <a href="#medios">Medios</a>
+      <a href="#ponencias">Ponencias</a>
+      <a href="#reconocimientos">Reconocimientos</a>
+      <a href="#civica">Vida cívica</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">Socióloga · Analista política</p>
+      <h1>Noelia<span>Chávez Angeles</span></h1>
+      <p class="hero-role">Investigo cómo se mueve la sociedad: <em>juventudes</em>, educación, deporte y movilizaciones. Y lo llevo a la práctica desde la <em>gestión pública</em>.</p>
+      <div class="chips">
+        <span class="chip"><b>Candidata a doctora</b> · Ciencia Política</span>
+        <span class="chip">Ex <b>Secretaria Nacional de la Juventud</b></span>
+        <span class="chip"><b>IVLP</b> · EE. UU.</span>
+        <span class="chip">Beca <b>Gobierno de México</b></span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#perfil">Conocer su trayectoria</a>
+        <a class="btn btn-ghost" href="#" onclick="window.print();return false;">Descargar / imprimir CV</a>
+      </div>
+    </div>
+
+    <div class="graph-wrap" aria-hidden="true">
+      <svg class="graph" viewBox="0 0 440 360" role="img">
+        <!-- mesh edges -->
+        <line class="g-line" style="--len:220" x1="110" y1="90" x2="250" y2="60"/>
+        <line class="g-line" style="--len:220" x1="250" y1="60" x2="370" y2="120"/>
+        <line class="g-line" style="--len:220" x1="110" y1="90" x2="220" y2="185"/>
+        <line class="g-line" style="--len:220" x1="250" y1="60" x2="220" y2="185"/>
+        <line class="g-line" style="--len:220" x1="370" y1="120" x2="220" y2="185"/>
+        <line class="g-line" style="--len:220" x1="370" y1="120" x2="340" y2="250"/>
+        <line class="g-line" style="--len:220" x1="70" y1="220" x2="110" y2="90"/>
+        <line class="g-line" style="--len:220" x1="70" y1="220" x2="220" y2="185"/>
+        <line class="g-line" style="--len:220" x1="70" y1="220" x2="180" y2="310"/>
+        <line class="g-line" style="--len:220" x1="220" y1="185" x2="340" y2="250"/>
+        <line class="g-line" style="--len:220" x1="220" y1="185" x2="180" y2="310"/>
+        <line class="g-line" style="--len:220" x1="340" y1="250" x2="180" y2="310"/>
+        <!-- nodes -->
+        <g class="g-node accent g-float" style="animation-delay:.6s"><circle cx="110" cy="90" r="7"/><text x="110" y="74" text-anchor="middle">Juventudes</text></g>
+        <g class="g-node g-float" style="animation-delay:1.4s"><circle cx="250" cy="60" r="7"/><text x="250" y="44" text-anchor="middle">Educación</text></g>
+        <g class="g-node g-float" style="animation-delay:.2s"><circle cx="370" cy="120" r="7"/><text x="370" y="104" text-anchor="middle">Deporte</text></g>
+        <g class="g-node accent g-float" style="animation-delay:1.0s"><circle cx="70" cy="220" r="7"/><text x="70" y="242" text-anchor="middle">Movilizaciones</text></g>
+        <g class="g-node amber g-float" style="animation-delay:.0s"><circle cx="220" cy="185" r="10"/><text x="232" y="172" text-anchor="start">Democracia</text></g>
+        <g class="g-node g-float" style="animation-delay:1.7s"><circle cx="340" cy="250" r="7"/><text x="340" y="272" text-anchor="middle">Participación</text></g>
+        <g class="g-node g-float" style="animation-delay:1.2s"><circle cx="180" cy="310" r="7"/><text x="180" y="332" text-anchor="middle">Partidos</text></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- PERFIL -->
+  <section id="perfil">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Perfil</h2></div>
+    <p class="lead--full lead">Socióloga por la PUCP, magíster en Gobierno y Administración Pública (UIMP-IUIOG, Madrid) y candidata a doctora en Ciencia Política por el CIDE de México. Analista política e investigadora de la educación superior, las juventudes, el deporte, las movilizaciones sociales, los partidos y los regímenes políticos subnacionales.</p>
+    <p style="max-width:62ch;color:var(--muted);font-size:1.1rem;margin-top:20px;">Coautora de libros y capítulos y autora en revistas académicas nacionales e internacionales. Ha sido Secretaria Nacional de la Juventud y asesora política y de comunicaciones en el Ministerio de Educación y la SUNEDU. Fue dirigente estudiantil universitaria y forma parte de organizaciones ciudadanas dedicadas al fortalecimiento de la democracia y el debate público. Conjuga rigor académico, experiencia de gestión y vocación cívica.</p>
+  </section>
+
+  <!-- FORMACIÓN -->
+  <section id="formacion">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Formación académica</h2></div>
+
+    <div class="entry">
+      <div class="yr">2022 — 2026</div>
+      <div>
+        <p class="ttl">Candidata a Doctora en Ciencia Política</p>
+        <p class="org">Centro de Investigación y Docencia Económicas (CIDE) — México</p>
+        <p class="desc">Tesis: <em>Después del estallido: movilizaciones y partidos en América Latina</em>.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="yr">2019</div>
+      <div>
+        <p class="ttl">Máster en Gobierno y Administración Pública <span class="flag">Sobresaliente</span></p>
+        <p class="org">Universidad Internacional Menéndez Pelayo e Instituto Universitario Ortega y Gasset — Madrid, España</p>
+        <p class="desc">TFM: <em>El consenso como escudo de las políticas públicas: plan de mejora de la comunicación gubernamental de la SUNEDU, 2015-2016</em>.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="yr">2014</div>
+      <div>
+        <p class="ttl">Licenciada en Sociología <span class="flag">Sobresaliente</span></p>
+        <p class="org">Pontificia Universidad Católica del Perú (PUCP) — Lima</p>
+        <p class="desc">Tesis: <em>Los circuitos políticos: incentivos para la participación política de estudiantes universitarios. El caso de la Universidad Nacional de la Amazonía Peruana — Iquitos, 2002-2012</em>.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="yr">2013</div>
+      <div>
+        <p class="ttl">Bachiller en Ciencias Sociales con mención en Sociología</p>
+        <p class="org">Pontificia Universidad Católica del Perú (PUCP) — Lima</p>
+        <p class="desc">2.º puesto / décimo superior.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experiencia">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Experiencia profesional</h2></div>
+    <p class="sec-sub">De la dirección de comunicaciones y políticas en el Estado a la consultoría y la investigación aplicada.</p>
+
+    <h3 class="subhead">Gestión y dirección pública</h3>
+    <div class="entry">
+      <div class="yr">2021</div>
+      <div>
+        <p class="ttl">Secretaria Nacional de la Juventud</p>
+        <p class="org">SENAJU — Ministerio de Educación</p>
+        <p class="desc">Dirigió la propuesta de reforma institucional de la Secretaría, orientada a reubicarla dentro del aparato estatal para dotarla del poder y la capacidad de conducir la política nacional de juventud.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="yr">2019 — 2020</div>
+      <div>
+        <p class="ttl">Asesora política y de comunicaciones</p>
+        <p class="org">Ministerio de Educación</p>
+        <p class="desc">Asesora en el gabinete del Despacho Ministerial; asesora y coordinadora de la Oficina General de Comunicaciones; coordinadora regional de universidades. Integró las coordinaciones que pusieron en marcha <em>Aprendo en Casa</em> durante la pandemia.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="yr">2016 — 2018</div>
+      <div>
+        <p class="ttl">Jefa de la Oficina de Comunicaciones · Asesora de Imagen Institucional</p>
+        <p class="org">Superintendencia Nacional de Educación Superior Universitaria (SUNEDU)</p>
+        <p class="desc">Formó parte de los equipos de alta dirección para el fortalecimiento de la Reforma Universitaria en sus primeros años. Consultora en gestión de conflictos y comunicaciones del Despacho de la Superintendencia.</p>
+      </div>
+    </div>
+
+    <h3 class="subhead">Consultoría e investigación</h3>
+    <div class="entry">
+      <div class="yr">2025 — 2026</div>
+      <div>
+        <p class="ttl">Consultora</p>
+        <p class="org">Núcleo Milenio sobre Crisis Políticas en América Latina (CRISPOL) — Chile</p>
+        <p class="desc">Elaboración del informe sobre la crisis política horizontal entre poderes del Estado en el Perú.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="yr">2026</div>
+      <div>
+        <p class="ttl">Consultora</p>
+        <p class="org">Asociación Civil Recambio-Perú</p>
+        <ul>
+          <li>Sistematización y análisis de más de 3000 testimonios de jóvenes.</li>
+          <li>Sistematización de la información del proyecto Diálogos Universitarios 2026.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="yr">2025</div>
+      <div>
+        <p class="ttl">Asistente de investigación</p>
+        <p class="org">CIDE y Centro de Estudios Espinosa Yglesias (Ph.D. Patrick Inglis)</p>
+        <p class="desc">Investigación sobre movilidad social en México.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="yr">2024</div>
+      <div>
+        <p class="ttl">Consultora</p>
+        <p class="org">Fundación Deporte en Igualdad</p>
+        <p class="desc">Edición de la investigación sobre acoso sexual en el ámbito deportivo y elaboración de productos comunicacionales.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="yr">2023</div>
+      <div>
+        <p class="ttl">Asistente de investigación</p>
+        <p class="org">University of California, Riverside (Ph.D. F. Cantú y Ph.D. M. Carreras)</p>
+        <p class="desc">Base de datos sobre políticos independientes en América Latina.</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>Ver experiencia previa (2014-2019)</summary>
+      <div>
+        <div class="entry">
+          <div class="yr">2019</div>
+          <div>
+            <p class="ttl">Consultora de evaluación de proyectos de RSU</p>
+            <p class="org">PUCP — Dirección Académica de Responsabilidad Social</p>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="yr">2018</div>
+          <div>
+            <p class="ttl">Asistente de Dirección</p>
+            <p class="org">Universidad del Pacífico — Centro de Estudios sobre Minería y Sostenibilidad</p>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="yr">2016</div>
+          <div>
+            <p class="ttl">Asistente de investigación</p>
+            <p class="org">Temple University (Ph.D. Hillel Soifer)</p>
+            <p class="desc">Rondas campesinas, producción de coca y políticas de erradicación durante el conflicto armado interno.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="yr">2014 — 2016</div>
+          <div>
+            <p class="ttl">Asistente de proyectos e investigación · Co-investigadora</p>
+            <p class="org">PUCP — DARS, GIES y proyecto «Fuera de juego»</p>
+            <p class="desc">Investigación cualitativa sobre el uso del canon en universidades públicas; bases institucionales de la crisis del fútbol peruano.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="yr">2014</div>
+          <div>
+            <p class="ttl">Asistente de investigación académica</p>
+            <p class="org">PUCP (Ph.D. E. Dargent) · Jurado Nacional de Elecciones · Dpto. de Ciencias Sociales PUCP</p>
+            <p class="desc">Legados de la violencia política en universidades públicas; regímenes políticos subnacionales.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- DOCENCIA -->
+  <section id="docencia">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Docencia universitaria</h2></div>
+    <div class="cards">
+      <div class="card">
+        <div class="yr">2026 — actualidad</div>
+        <div class="ct">Universidad Nacional Mayor de San Marcos</div>
+        <div class="cs">Facultad de Derecho y Ciencia Política — curso Acción Colectiva y Movimientos Sociales (2026-1).</div>
+      </div>
+      <div class="card">
+        <div class="yr">2013 — 2023 · 2026</div>
+        <div class="ct">Pontificia Universidad Católica del Perú</div>
+        <div class="cs">Sociología (Estudios Generales Ciencias); Análisis de Procesos y Pensamiento Social Peruano; Sociedad y Política en América Latina (Maestría en Sociología). Pre-docencia en talleres de investigación, metodología y teoría sociológica. Curso comprometido para el semestre 2026-2.</div>
+      </div>
+      <div class="card">
+        <div class="yr">2022</div>
+        <div class="ct">Universidad del Pacífico</div>
+        <div class="cs">Investigación Académica.</div>
+      </div>
+      <div class="card">
+        <div class="yr">2022</div>
+        <div class="ct">Escuela Superior de Guerra Naval</div>
+        <div class="cs">Conflictos y luchas en el ámbito interno — Programa de Alto Mando Naval.</div>
+      </div>
+      <div class="card">
+        <div class="yr">2021</div>
+        <div class="ct">Universidad Antonio Ruiz de Montoya</div>
+        <div class="cs">Diploma en Políticas Públicas de Juventudes — elaboración de propuestas de políticas públicas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICACIONES -->
+  <section id="publicaciones">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Publicaciones</h2></div>
+
+    <h3 class="subhead">Libros <span class="pubcount">3 · coautora</span></h3>
+    <div class="pub"><span class="py">2023</span> Chávez, N. &amp; Manky, O. <cite>Universidad y Política en el Perú: Un Siglo de Mitos, Proyectos y Fracasos</cite>. <span class="venue">Lima: Planeta.</span></div>
+    <div class="pub"><span class="py">2018</span> Chávez, N., Panfichi, A., Saravia, S. &amp; Vila, G. <cite>El otro partido: la disputa por el gobierno del fútbol peruano</cite>. <span class="venue">Lima: PUCP, Fondo Editorial.</span></div>
+    <div class="pub"><span class="py">2016</span> Chávez, N., Ramírez, M., Encinas, D. &amp; Cueva, C. <cite>Democracia y territorio en países unitarios. Una agenda de investigación pendiente</cite>. <span class="venue">Lima: Jurado Nacional de Elecciones.</span></div>
+
+    <h3 class="subhead">Capítulos de libros <span class="pubcount">5</span></h3>
+    <div class="pub"><span class="py">2026</span> Chávez, N. &amp; Coronel, C. «El Estallido Peruano: Juventudes glocales en marcha». En A. Vergara (Ed.), <cite>Perú Global</cite>. <span class="venue">Lima: Planeta (en prensa).</span></div>
+    <div class="pub"><span class="py">2025</span> Coronel, O. &amp; Chávez Angeles, N. «Right-Wing Convergence, Progressive Fragmentation, and Media Alignments». En Telles &amp; Silva (Eds.), <cite>Public Opinion and Turmoil in Latin American Democracies</cite>. <span class="venue">Springer, Cham.</span></div>
+    <div class="pub"><span class="py">2024</span> Chávez, N. «Juventudes, Participación y Educación en Tiempos de Crisis». En Promsex (Ed.), <cite>Informe Temático sobre Juventudes</cite> (pp. 10-59).</div>
+    <div class="pub"><span class="py">2019</span> Dargent, E. &amp; Chávez, N. «Impact and Legacies of Political Violence in Peru's Public Universities». En Soifer &amp; Vergara (Eds.), <cite>Politics After Violence</cite>. <span class="venue">University of Texas Press (pp. 132-156).</span></div>
+    <div class="pub"><span class="py">2017</span> Dargent, E. &amp; Chávez, N. «Extracting to Educate? The Commodities Boom, State Construction, and State Universities». <span class="venue">Palgrave Macmillan (pp. 69-96).</span></div>
+
+    <h3 class="subhead">Artículos académicos <span class="pubcount">7</span></h3>
+    <div class="pub"><span class="py">2026</span> «¿Qué es un estallido social? Una propuesta conceptual basada en tamaño y organización». <cite>Debates en Sociología</cite>. <span class="venue">PUCP.</span></div>
+    <div class="pub"><span class="py">2020</span> «Movilizaciones sociales en Lima: redes, identidades y oportunidades en Los Pulpines y Toma el Bypass». <cite>Cuaderno de Trabajo N.º 54</cite>. <span class="venue">PUCP.</span></div>
+    <div class="pub"><span class="py">2016</span> «Los circuitos políticos: cambios institucionales y nuevos movilizadores de la organización política estudiantil en el Perú». <cite>Debates en Sociología</cite> (43), pp. 31-61. <span class="venue">PUCP.</span></div>
+    <div class="pub"><span class="py">2016</span> Dargent, E. &amp; Chávez, N. «¿Extraer para educar? Boom de commodities, construcción estatal y universidad pública». <cite>Cuaderno de Trabajo N.º 54</cite>. <span class="venue">PUCP.</span></div>
+    <div class="pub"><span class="py">2014</span> Chávez, N., Cueto, A., Saravia, S. &amp; Ragas, A. «La educación no se vende. El movimiento estudiantil chileno». <cite>La Colmena</cite>, N.º 7, pp. 28-43.</div>
+    <div class="pub"><span class="py">2013</span> Aragón, J. &amp; Chávez, N. «Diez años de descentralización en el Perú». <cite>Cuadernos de Trabajo N.º 1</cite>, IOP-PUCP, pp. 1-17.</div>
+    <div class="pub"><span class="py">2012</span> Ulfe, M. &amp; Chávez, N. «Reparaciones como Políticas Públicas». <cite>Perú Debate</cite>, Año 2 N.º 3, pp. 17-30. <span class="venue">PUCP.</span></div>
+
+    <details>
+      <summary>Otras publicaciones y columnas de opinión</summary>
+      <div>
+        <div class="pub"><span class="py">2025</span> «¿Por qué el poder ya no teme a la gente?». <span class="venue">Epicentro.tv. </span><a href="https://epicentro.tv/por-que-el-poder-ya-no-teme-a-la-gente/" target="_blank" rel="noopener">Leer ↗</a></div>
+        <div class="pub"><span class="py">2025</span> «De Boluarte a Jerí: las élites se reacomodan, las calles responden». <span class="venue">El Salmón. </span><a href="https://www.elsalmon.info/post/de-boluarte-a-jer%C3%AD-las-%C3%A9lites-se-reacomodan-las-calles-responden" target="_blank" rel="noopener">Leer ↗</a></div>
+        <div class="pub"><span class="py">2025</span> «Fragmentación partidaria en el Perú: el problema no es cuántos, sino qué tan fuertes». <span class="venue">El Salmón. </span><a href="https://www.elsalmon.info/post/fragmentaci%C3%B3n-partidaria-en-el-per%C3%BA-el-problema-no-es-cu%C3%A1ntos-sino-qu%C3%A9-tan-fuertes" target="_blank" rel="noopener">Leer ↗</a></div>
+        <div class="pub"><span class="py">2023</span> «Élites apolíticas: desarticulaciones y una esperanza». <span class="venue">Revista Ideele N.º 309. </span><a href="https://www.revistaideele.com/2023/04/25/elites-apoliticas-desarticulaciones-y-una-esperanza/" target="_blank" rel="noopener">Leer ↗</a></div>
+        <div class="pub"><span class="py">2022</span> «Clasificar: un mito unificador» y «Un equipo de suplentes». <span class="venue">Revista Sudor.</span></div>
+        <div class="pub"><span class="py">2022</span> «¿Por qué no estamos marchando?». <span class="venue">Revista Ideele N.º 302. </span><a href="https://www.revistaideele.com/2022/03/06/por-que-no-estamos-marchando/" target="_blank" rel="noopener">Leer ↗</a></div>
+        <div class="pub"><span class="py">2021</span> «Permanecer en la Victoria». <span class="venue">Revista Sudor.</span></div>
+        <div class="pub"><span class="py">2020</span> «Generación Bicentenario y disputa de sentidos». En <cite>11/20</cite>, KWY Ediciones · «Nos hemos acostumbrado a la muerte». Politeama.</div>
+        <div class="pub"><span class="py">2019</span> «Tomar Postura». <cite>Revista Memoria</cite>, IDEHPUCP.</div>
+        <div class="pub"><span class="py">2012</span> Serie de columnas en el Boletín de <cite>Perú Debate</cite>, Departamento de Ciencias Sociales — PUCP (educación, conflictos socioambientales, reforma magisterial, participación política de mujeres, entre otros).</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- MEDIOS -->
+  <section id="medios">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Apariciones en medios</h2></div>
+    <p class="sec-sub">Espacios donde ha participado como analista política, en prensa, televisión y plataformas digitales del Perú y la región.</p>
+
+    <div class="media-tags">
+      <div class="media-tag"><span class="mo">Ojo Público</span></div>
+      <div class="media-tag"><span class="mo">La República</span><span class="md">Programa de Carlos Cornejo</span></div>
+      <div class="media-tag"><span class="mo">la diaria</span><span class="md">Montevideo, Uruguay</span></div>
+      <div class="media-tag"><span class="mo">IDEHPUCP</span></div>
+      <div class="media-tag"><span class="mo">Instituto de Defensa Legal</span><span class="md">IDL</span></div>
+      <div class="media-tag"><span class="mo">Vibe Político</span><span class="md">YouTube</span></div>
+    </div>
+  </section>
+
+  <!-- PONENCIAS -->
+  <section id="ponencias">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Ponencias y congresos</h2></div>
+    <p class="sec-sub">Participación sostenida en el congreso de la Latin American Studies Association (LASA) y en encuentros internacionales en Perú, México, Colombia, Canadá, Cuba, Puerto Rico y Estados Unidos.</p>
+
+    <div class="pub"><span class="py">2025</span> «Reconfiguraciones sociales: estallidos y partidos en América Latina». <span class="venue">LASA 2025, San Francisco (EE. UU.).</span></div>
+    <div class="pub"><span class="py">2024</span> «Convergencia derechista, fragmentación progresista y alineaciones mediáticas». <span class="venue">LASA 2024, Bogotá (Colombia). Con O. Coronel.</span></div>
+    <div class="pub"><span class="py">2023</span> «Capitalizar el descontento: estallidos sociales y el giro a la izquierda en América Latina». <span class="venue">LASA 2023, Vancouver (Canadá).</span></div>
+    <div class="pub"><span class="py">2022</span> «Comunicación gubernamental: el consenso ciudadano como escudo de las políticas públicas». <span class="venue">LASA 2022, San Francisco (EE. UU.).</span></div>
+
+    <details>
+      <summary>Ver todas las ponencias (2012-2017)</summary>
+      <div>
+        <div class="pub"><span class="py">2017</span> «¿Escalan y agregan? Alcances y límites de los movimientos sociales limeños». <span class="venue">LASA 2017, Lima (Perú).</span></div>
+        <div class="pub"><span class="py">2016</span> «RSU: discurso de transformación social o imagen de marca para la educación superior». <span class="venue">UNAM-IISUE, Ciudad de México. Con A. Fernández.</span></div>
+        <div class="pub"><span class="py">2015</span> «El autoritarismo subnacional en países unitarios». <span class="venue">VIII Congreso Latinoamericano de Ciencia Política (ALACIP), Lima. Con C. Cueva y D. Encinas.</span></div>
+        <div class="pub"><span class="py">2015</span> «Los circuitos políticos: cambios institucionales y nuevos movilizadores de la organización política estudiantil en el Perú». <span class="venue">LASA 2015, San Juan (Puerto Rico).</span></div>
+        <div class="pub"><span class="py">2014</span> «Más allá de la democracia nacional: regímenes políticos subnacionales en el Perú contemporáneo». <span class="venue">II Congreso Internacional de Estudios Electorales (JNE), Lima.</span></div>
+        <div class="pub"><span class="py">2014</span> «Legacies of Political Violence in Peru's Public Universities». <span class="venue">DRCLAS, Harvard University, Cambridge (EE. UU.). Con E. Dargent.</span></div>
+        <div class="pub"><span class="py">2014</span> «¿Extraer para Educar? Boom de Commodities, Cambio Institucional y Universidad Pública en el Perú». <span class="venue">LASA 2014, Chicago (EE. UU.). Con E. Dargent.</span></div>
+        <div class="pub"><span class="py">2013</span> «¿De movimientos a partidos? Las organizaciones políticas de estudiantes universitarios en el Perú». <span class="venue">Congreso internacional de investigadores sobre juventud, La Habana (Cuba).</span></div>
+        <div class="pub"><span class="py">2012</span> «Las organizaciones políticas de estudiantes universitarios en el Perú». <span class="venue">Seminario por el Día del Sociólogo, UNFSC, Lima.</span></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- RECONOCIMIENTOS -->
+  <section id="reconocimientos">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Becas, premios y filiaciones</h2></div>
+
+    <h3 class="subhead">Becas y premios</h3>
+    <div class="cards">
+      <div class="card"><div class="yr">2022 — 2026</div><div class="ct">Beca CONACYT — Doctorado</div><div class="cs">Gobierno de México.</div></div>
+      <div class="card"><div class="yr">2022</div><div class="ct">International Visitor Leadership Program (IVLP)</div><div class="cs">«Not Too Young to Run», Gobierno de los EE. UU. Nominada por la Embajada de EE. UU. en el Perú.</div></div>
+      <div class="card"><div class="yr">2020</div><div class="ct">Premio a las Buenas Prácticas en Gestión Pública</div><div class="cs">«Aprendo en Casa» — Ciudadanos al Día (CAD). Reconocimiento al equipo.</div></div>
+      <div class="card"><div class="yr">2025</div><div class="ct">Apoyos de Movilidad en el Extranjero</div><div class="cs">Secihti, Gobierno de México · LASA Travel Grant.</div></div>
+      <div class="card"><div class="yr">2024</div><div class="ct">Beca complemento a la manutención</div><div class="cs">CIDE.</div></div>
+      <div class="card"><div class="yr">2019</div><div class="ct">Beca Excelencia</div><div class="cs">Instituto Universitario Ortega y Gasset.</div></div>
+      <div class="card"><div class="yr">2015</div><div class="ct">Travel Grant LASA 2015</div><div class="cs">Latin American Studies Association.</div></div>
+      <div class="card"><div class="yr">2014</div><div class="ct">Concurso Anual de Proyectos de Investigación</div><div class="cs">VRI-PUCP. Co-investigadora, «Fuera de juego».</div></div>
+      <div class="card"><div class="yr">2012</div><div class="ct">PADET — Apoyo al Desarrollo de Tesis</div><div class="cs">PUCP.</div></div>
+    </div>
+
+    <div class="two-col" style="margin-top:48px;">
+      <div>
+        <h3 class="subhead">Filiaciones</h3>
+        <div class="pub">Grupo Interdisciplinario de Investigación en Conflictos y Desigualdades Sociales (GICO) — PUCP.</div>
+        <div class="pub">Latin American Studies Association (LASA).</div>
+      </div>
+      <div>
+        <h3 class="subhead">Formación complementaria</h3>
+        <div class="pub"><span class="py">2023</span> Análisis de Narrativa y Discurso Político — IPSA / FLACSO México.</div>
+        <div class="pub"><span class="py">2021</span> Especialización en Comunicación Política — Universidad del Pacífico (120 h).</div>
+        <div class="pub"><span class="py">2019</span> XVI Cumbre Mundial de Comunicación Política — U. Camilo José Cela, Madrid.</div>
+        <div class="pub"><span class="py">2016</span> Movilización Social, Activismo y Acción Colectiva Juvenil — CLACSO (120 h).</div>
+        <div class="pub"><span class="py">2014</span> Herramientas estadísticas para el análisis sociopolítico — CISEPA-PUCP.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDA CÍVICA -->
+  <section id="civica">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Vida cívica y liderazgo</h2></div>
+    <p class="sec-sub">Un compromiso con lo público que empezó en las aulas y continúa en la sociedad civil.</p>
+
+    <div class="entry">
+      <div class="yr">2022 — 2026</div>
+      <div><p class="ttl">Coordinadora de comunicaciones</p><p class="org">Proyecto Puente Perú</p></div>
+    </div>
+    <div class="entry">
+      <div class="yr">2019 — 2026</div>
+      <div><p class="ttl">Miembro y parte del consejo ampliado</p><p class="org">Es Momento — colectivo ciudadano (hasta abril de 2026)</p></div>
+    </div>
+    <div class="entry">
+      <div class="yr">2015</div>
+      <div><p class="ttl">Coordinadora de proyecto</p><p class="org">EsAhora.pe — plataforma sobre las elecciones presidenciales 2016</p></div>
+    </div>
+    <div class="entry">
+      <div class="yr">2009 — 2014</div>
+      <div>
+        <p class="ttl">Dirigente estudiantil universitaria</p>
+        <p class="org">PUCP</p>
+        <p class="desc">Sub-secretaria General y Secretaría de Lineamientos ético-políticos de Coherencia Universitaria; directora de la revista estudiantil <em>La Colmena</em>; Secretaria de Defensa del Centro Federado de Ciencias Sociales; representante estudiantil ante la Asamblea Universitaria.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDIOMAS -->
+  <section id="idiomas">
+    <div class="sec-head"><span class="sec-num">10</span><h2>Idiomas</h2></div>
+    <div style="max-width:520px;">
+      <div class="lang"><span class="ln">Español</span><span class="lv">Nativo</span></div>
+      <div class="lang"><span class="ln">Inglés</span><span class="lv">Avanzado · IELTS 7 · TOEFL 85</span></div>
+      <div class="lang"><span class="ln">Portugués</span><span class="lv">Básico</span></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contact-inner">
+    <div class="sec-head"><span class="sec-num">11</span><h2>Contacto</h2></div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-lead">¿Conversamos sobre educación, juventudes y políticas para Lima?</p>
+        <p style="margin-top:18px;"><a class="mail" href="mailto:nchavezangeles@gmail.com">nchavezangeles@gmail.com</a></p>
+      </div>
+      <div>
+        <p class="eyebrow" style="color:var(--amber);margin-bottom:16px;">Redes</p>
+        <div class="socials">
+          <a class="social" href="https://www.instagram.com/noeschan91/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.66 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.66-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13-.67-.66-1.34-1.07-2.13-1.38-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path d="M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/><circle cx="18.41" cy="5.59" r="1.44"/></svg>
+            <span class="handle">@noeschan91</span>
+          </a>
+          <a class="social" href="https://x.com/noes91" target="_blank" rel="noopener" aria-label="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.46l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3L17.61 20.65z"/></svg>
+            <span class="handle">@noes91</span>
+          </a>
+          <a class="social" href="https://www.facebook.com/noes91/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8v8.44C19.61 23.08 24 18.09 24 12.07z"/></svg>
+            <span class="handle">/noes91</span>
+          </a>
+          <a class="social" href="https://www.linkedin.com/in/noelia-ch%C3%A1vez-angeles/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            <span class="handle">Noelia Chávez Angeles</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <span>© 2026 Noelia Chávez Angeles</span>
+    <span>Socióloga · Analista política · Lima, Perú</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  var t=document.querySelector('.nav-toggle'),l=document.getElementById('navlinks');
+  if(t){t.addEventListener('click',function(){
+    var open=l.classList.toggle('open');
+    t.setAttribute('aria-expanded',open);
+  });
+  l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){l.classList.remove('open');t.setAttribute('aria-expanded',false);});});}
+</script>
+
+</body>
+</html>
