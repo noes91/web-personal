@@ -63,10 +63,10 @@
     font-size:.95rem;letter-spacing:.02em;text-decoration:none;white-space:nowrap;
   }
   .nav-name b{color:var(--amber);font-weight:700;}
-  .nav-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+  .nav-links{display:flex;gap:2px;flex-wrap:nowrap;justify-content:flex-end;}
   .nav-links a{
-    font-family:"Archivo",sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.04em;
-    color:rgba(244,239,228,.78);text-decoration:none;padding:6px 10px;border-radius:6px;
+    font-family:"Archivo",sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.02em;
+    color:rgba(244,239,228,.78);text-decoration:none;padding:6px 8px;border-radius:6px;white-space:nowrap;
     transition:color .2s,background .2s;
   }
   .nav-links a:hover,.nav-links a:focus-visible{color:#fff;background:rgba(244,239,228,.10);outline:none;}
@@ -175,9 +175,11 @@
   .pub a:hover{border-bottom-color:var(--coral);}
   .pub .outlet{font-family:"Archivo",sans-serif;font-weight:600;color:var(--coral);}
   .media-tags{display:flex;flex-wrap:wrap;gap:14px;}
-  .media-tag{border:1px solid var(--line);border-radius:12px;padding:14px 20px;background:var(--paper-2);}
+  a.media-tag{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:14px 20px;background:var(--paper-2);transition:border-color .2s,transform .15s;}
+  a.media-tag:hover,a.media-tag:focus-visible{border-color:var(--coral);transform:translateY(-2px);outline:none;}
   .media-tag .mo{font-family:"Archivo",sans-serif;font-weight:600;color:var(--teal-900);font-size:1.05rem;}
-  .media-tag .md{display:block;font-family:"Space Mono",monospace;font-size:.7rem;color:var(--muted);margin-top:3px;letter-spacing:.02em;}
+  .media-tag .mo::after{content:" ↗";color:var(--coral);font-size:.8em;font-weight:700;}
+  .media-tag .md{display:block;font-family:"Space Mono",monospace;font-size:.7rem;color:var(--muted);margin-top:1px;letter-spacing:.02em;}
   .subhead{
     font-family:"Archivo",sans-serif;font-weight:700;font-size:1.05rem;color:var(--teal-700);
     letter-spacing:.02em;display:flex;align-items:center;gap:12px;margin:40px 0 8px;
@@ -240,7 +242,7 @@
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
 
   /* ---------- RESPONSIVE ---------- */
-  @media(max-width:860px){
+  @media(max-width:980px){
     .hero-inner{grid-template-columns:1fr;gap:36px;padding:56px 24px 64px;}
     .graph-wrap{order:-1;min-height:0;max-width:420px;}
     .two-col{grid-template-columns:1fr;gap:32px;}
@@ -286,7 +288,7 @@
       <a href="#publicaciones">Publicaciones</a>
       <a href="#medios">Medios</a>
       <a href="#ponencias">Ponencias</a>
-      <a href="#reconocimientos">Reconocimientos</a>
+      <a href="#reconocimientos">Premios</a>
       <a href="#civica">Vida cívica</a>
       <a href="#contacto">Contacto</a>
     </div>
@@ -587,12 +589,14 @@
     <p class="sec-sub">Espacios donde ha participado como analista política, en prensa, televisión y plataformas digitales del Perú y la región.</p>
 
     <div class="media-tags">
-      <div class="media-tag"><span class="mo">Ojo Público</span></div>
-      <div class="media-tag"><span class="mo">La República</span><span class="md">Programa de Carlos Cornejo</span></div>
-      <div class="media-tag"><span class="mo">la diaria</span><span class="md">Montevideo, Uruguay</span></div>
-      <div class="media-tag"><span class="mo">IDEHPUCP</span></div>
-      <div class="media-tag"><span class="mo">Instituto de Defensa Legal</span><span class="md">IDL</span></div>
-      <div class="media-tag"><span class="mo">Vibe Político</span><span class="md">YouTube</span></div>
+      <a class="media-tag" href="https://ojo-publico.com/politica/noelia-chavez-peru-estamos-la-ruta-autoritaria" target="_blank" rel="noopener"><span class="mo">Ojo Público</span><span class="md">Entrevistas</span></a>
+      <a class="media-tag" href="https://larepublica.pe/politica/2024/01/24/la-universidad-tiene-un-rol-central-como-espacio-formativo-y-aprendizaje-politico-de-debate-y-construccion-de-proyectos-pais-972072" target="_blank" rel="noopener"><span class="mo">La República</span><span class="md">Entrevista · 2024</span></a>
+      <a class="media-tag" href="https://www.youtube.com/@QueNoSeTeOlvidelr/featured" target="_blank" rel="noopener"><span class="mo">Que No Se Te Olvide</span><span class="md">Carlos Cornejo · La República</span></a>
+      <a class="media-tag" href="https://www.youtube.com/watch?v=LrPJgQ-7Dck" target="_blank" rel="noopener"><span class="mo">la diaria</span><span class="md">Montevideo, Uruguay</span></a>
+      <a class="media-tag" href="https://www.youtube.com/@VIBE_PERU" target="_blank" rel="noopener"><span class="mo">Vibe Político</span><span class="md">YouTube</span></a>
+      <a class="media-tag" href="https://www.revistaideele.com/author/noelizchav3899898i89/" target="_blank" rel="noopener"><span class="mo">Instituto de Defensa Legal</span><span class="md">IDL · Revista Ideele</span></a>
+      <a class="media-tag" href="https://www.elsalmon.info/autores/a67b4032-a8c2-4b29-9857-1a1d3ea2da779115/profile" target="_blank" rel="noopener"><span class="mo">El Salmón</span><span class="md">Columnas</span></a>
+      <a class="media-tag" href="https://idehpucp.pucp.edu.pe/boletin-eventos/noelia-chavez-la-etiqueta-generacion-del-bicentenario-es-util-politicamente-pero-tiende-a-homogeneizar-a-todos-cuando-una-de-sus-caracteristicas-es-que-somos-muy-diferentes-23219/" target="_blank" rel="noopener"><span class="mo">IDEHPUCP</span><span class="md">Entrevista</span></a>
     </div>
   </section>
 
